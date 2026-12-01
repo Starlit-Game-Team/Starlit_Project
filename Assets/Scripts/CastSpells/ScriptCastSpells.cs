@@ -7,9 +7,9 @@ using UnityEngine.InputSystem;
 public class ScriptCastSpells : MonoBehaviour
 {
     [SerializeField] InputActionReference castInput;
-    [SerializeField] Direction[] shieldCastDirections;
-    [SerializeField] GameObject shield;
     [SerializeField] GameObject[] prefabOrbsUDLR;
+    [SerializeField] List<CastLinkSpell> spells;
+
     List<GameObject> orbsAlive = new List<GameObject>(); 
     ScriptMusicBeat musicController;
     List<Direction> cast = new List<Direction>();
@@ -34,7 +34,7 @@ public class ScriptCastSpells : MonoBehaviour
         rotation %= 360f;
         //Debug.Log(rotation);
         int numberOfOrbs = orbsAlive.Count;
-        for(int i = 0; i< numberOfOrbs; i++)
+        for(int i = 0; i < numberOfOrbs; i++)
         {
             orbsAlive[i].transform.rotation  = Quaternion.Euler(0, rotation +(360f* ((float)i/numberOfOrbs)), 0);
         }
@@ -48,15 +48,15 @@ public class ScriptCastSpells : MonoBehaviour
         castInput.action.started += castOrb;
     }
 
-    private void castOrb(InputAction.CallbackContext context)
+    private void castOrb(InputAction.CallbackContext context) //TODO: esto se va a tener que cambiar si vamos a hacer que detecte si es a tiempo y a contratiempo
     {
-        if (musicController.onTempo())
+        if (musicController.onTempo()) 
         {
             addOrb(Utilities.formVector2ToDirection(context.ReadValue<Vector2>()));
         }
         else
         {
-            ResetOrbs();
+            ResetOrbs(true);
         }
 
     }
@@ -64,18 +64,38 @@ public class ScriptCastSpells : MonoBehaviour
     private void addOrb(Direction OrbDir)
     {
         cast.Add(OrbDir);
+        Debug.Log($"orb number {Utilities.fromDirectionToInt(OrbDir)} casted");
         orbsAlive.Add(Instantiate(prefabOrbsUDLR[Utilities.fromDirectionToInt(OrbDir)], transform));
-        if(!matchCast(shieldCastDirections, cast, castShield))
+        bool anymatch = false;
+
+        foreach(CastLinkSpell spell in spells)
         {
-            ResetOrbs();
+            if (matchCast(spell.spellData.castSequence, cast))
+            {
+                anymatch = true;
+                if(spell.spellData.castSequence.Length == cast.Count)
+                {
+                    spell.onCastSpell?.Invoke(orbsAlive.ToArray());
+                    ResetOrbs(false);
+                    return;
+                }
+            }
+        }
+        if (!anymatch)
+        {
+            ResetOrbs(true);
         }
         
 
 
     }
 
-    private bool matchCast(Direction[] finalCast, List<Direction>directionCast, Action castFunction)
+    private bool matchCast(Direction[] finalCast, List<Direction>directionCast)
     {
+        if(finalCast.Length < directionCast.Count)
+        {
+            return false;
+        }
         
         for (int i = 0; i < directionCast.Count; i++)
         {
@@ -84,40 +104,22 @@ public class ScriptCastSpells : MonoBehaviour
                 return false;
             }
         }
-        if(finalCast.Length == directionCast.Count)
-        {
-            castFunction?.Invoke();
-        }
         return true;
     }
 
-    private void ResetOrbs()
+    private void ResetOrbs(bool destroyOrbs)
     {
-        foreach(GameObject orb in orbsAlive)
+        if (destroyOrbs)
         {
-            Destroy(orb);
+            foreach (GameObject orb in orbsAlive)
+            {
+                Destroy(orb);
+            }
         }
+        
         orbsAlive.Clear();
         cast.Clear();
     }
 
-    Coroutine saveShieldCoroutine = null;
-
-    private void castShield()
-    {
-        if (saveShieldCoroutine != null)
-        {
-            StopCoroutine(saveShieldCoroutine);
-        }
-        saveShieldCoroutine = StartCoroutine(shiledCoroutine());
-    }
-    IEnumerator shiledCoroutine()
-    {
-        ResetOrbs(); //esto hay que cambiarlo por la animacion que vaya a hacer el escudo para consumir los orbes
-        shield.SetActive(true);
-        int numberOfBeatsDuration = 12;
-        yield return new WaitForSeconds((float)numberOfBeatsDuration * (60f / musicController.getBPM()));
-        shield.SetActive(false);
-        saveShieldCoroutine = null;
-    }
+    
 }

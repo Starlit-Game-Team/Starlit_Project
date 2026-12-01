@@ -486,7 +486,7 @@
                 {
                     "name": "right",
                     "id": "72958d25-11fc-4a50-b648-d444bf7d50ec",
-                    "path": "<Keyboard>/downArrow",
+                    "path": "<Keyboard>/rightArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",

@@ -39,7 +39,6 @@ public class ScriptRythmUIHelper : MonoBehaviour
         startScale = aro.transform.localScale.x;
         StartCoroutine(CoroutineAro());
     }
-    int i = 0;
     // Update is called once per frame
     void Update()
     {

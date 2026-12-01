@@ -125,7 +125,6 @@ GameObject:
   - component: {fileID: 8579738238602082816}
   - component: {fileID: 5301940563325912887}
   - component: {fileID: 322501044663081992}
-  - component: {fileID: 5301323475786820581}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -231,23 +230,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScriptPlayerController
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
---- !u!114 &5301323475786820581
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1295027186087263869}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d76e5b1f72642f54195a55d68f2d2d26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScriptCastSpells
-  castInput: {fileID: 6933964854449281844, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  shieldCastDirections: 00000000000000000000000000000000
-  shield: {fileID: 9647962126591395}
-  prefabOrbsUDLR:
-  - {fileID: 1517108151025192607, guid: c19f3d7d0ffc32b41aacfb45b2eb7141, type: 3}
-  - {fileID: 1517108151025192607, guid: d466c5640410a684e9320dac5cd22537, type: 3}
-  - {fileID: 1517108151025192607, guid: da24837743829064893a5389b06ec87d, type: 3}
-  - {fileID: 1517108151025192607, guid: ab6f358acc7ad4f49a8461f15c24eb36, type: 3}

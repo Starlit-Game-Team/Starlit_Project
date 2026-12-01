@@ -55,7 +55,7 @@ public class ScriptBasicEnemy : MonoBehaviour
 
     private void move()
     {
-        if (lastTile == player.getTileCurrentlyOn())
+        if (lastTile == player.getTileCurrentlyOn() && contactDamage)
         {
             hurtPlayer();
             Destroy(gameObject);
@@ -70,7 +70,7 @@ public class ScriptBasicEnemy : MonoBehaviour
             hurtPlayer();
             Destroy(gameObject);
         }
-        if(currentTile == lastTile)
+        if(currentTile == lastTile && contactDamage)
         {
             //ha llegado al final
             Destroy(gameObject);
