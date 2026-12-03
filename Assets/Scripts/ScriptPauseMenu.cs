@@ -12,9 +12,13 @@ public class ScriptPauseMenu : MonoBehaviour
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject[] listOfMenus;
 
+    [SerializeField] ScriptTimeOutMeter timeOutMeter;
+
+
     AudioSource musicController;
     private void Awake()
     {
+
         ScriptMusicBeat scriptMusicController = FindAnyObjectByType<ScriptMusicBeat>();
         if(scriptMusicController == null)
         {
@@ -58,8 +62,11 @@ public class ScriptPauseMenu : MonoBehaviour
     {
         bool objective = !pauseMenu.activeSelf;
         Time.timeScale = objective ? 0: 1;
-        pauseMenu.SetActive(objective);
-        if(musicController != null)
+        if(timeOutMeter != null && !objective)
+        {
+            timeOutMeter.gameObject.SetActive(true);
+        }
+        else if(musicController != null)
         {
             if (objective)
             {
@@ -70,6 +77,8 @@ public class ScriptPauseMenu : MonoBehaviour
                 musicController.Play();
             }
         }
+
+        pauseMenu.SetActive(objective);
     }
 
 
