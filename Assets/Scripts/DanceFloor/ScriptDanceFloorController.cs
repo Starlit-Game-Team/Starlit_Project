@@ -78,15 +78,31 @@ public class ScriptDanceFloorController : MonoBehaviour
 
                 GameObject[] neighborarr =
                 {
-                    (i>0)? matrix[i-1][j]: null,
-                    (j>0)? matrix[i][j-1]: null,
                     (i<matrix.Length-1)? matrix[i+1][j]: null,
                     (j<matrix[i].Length-1)? matrix[i][j+1]: null,
+                    (i>0)? matrix[i-1][j]: null,
+                    (j>0)? matrix[i][j-1]: null,
+
+                };
+                /*
+                 * 0 --> UpperLeft
+                 * 1 --> UpperRight
+                 * 2 --> DownLeft
+                 * 3 --> DownRight
+                 */
+                GameObject[] diagNeighborarr =
+                {
+                    (j>0 && i<matrix.Length-1)? matrix[i+1][j-1]: null,
+                    (i<matrix.Length-1 && j<matrix[i].Length-1)? matrix[i+1][j+1]: null,
+                    (i>0 && j>0)? matrix[i-1][j-1]: null,
+                    (j<matrix[i].Length-1 && i>0)? matrix[i-1][j+1]: null,
+
+
 
                 };
 
                 ScriptFloorTile sft = matrix[i][j].GetComponent<ScriptFloorTile>();
-                sft.setNeigbours(neighborarr);
+                sft.setNeigbours(neighborarr, diagNeighborarr);
                 sft.setController(this);
 
 

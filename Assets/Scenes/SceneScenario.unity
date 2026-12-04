@@ -3386,7 +3386,7 @@ MonoBehaviour:
   acceptancePercentage: 30
   useDelayInSeconds: 0
   delayInSeconds: 0
-  delay: 50
+  delay: 66
 --- !u!82 &2011040743
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3784,7 +3784,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 220891297612306815, guid: 8cf93b4729d2b92448050b938ad6cbae, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3398167981138480876, guid: 8cf93b4729d2b92448050b938ad6cbae, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3792,7 +3792,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3398167981138480876, guid: 8cf93b4729d2b92448050b938ad6cbae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 13.9
       objectReference: {fileID: 0}
     - target: {fileID: 3398167981138480876, guid: 8cf93b4729d2b92448050b938ad6cbae, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3826,6 +3826,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9111809282943202982, guid: 8cf93b4729d2b92448050b938ad6cbae, type: 3}
+      propertyPath: tileMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 8a6a6fdbc04e99247b4f57d79804af80, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -58,19 +58,19 @@ public class ScriptMovimiento : MonoBehaviour
         Vector3 post = tile.transform.position;
         transform.position = new Vector3(post.x, transform.position.y, post.z);
         //esto de aqui es para hacer una ola de efecto de tamaño y color, pero por ahora voy a bloquearño a tan solo el jugador
-        if (gameObject.CompareTag("Player"))
+        if (gameObject.CompareTag("Player")) //estos ifs son temporales, hay que mover este comportamiento a cada respectivo script
         {
             ScriptFloorTile sft = tile.GetComponent<ScriptFloorTile>();
             float BPMratio = 60f / musicController.getBPM();
-            sft.changeColor(BPMratio / 4f, 0f, material, tile, 100);
-            sft.changeSize(BPMratio / 4f, 0f, tile, 100);
+            sft.changeColor(BPMratio/4f, 0f, material, tile, 100, false);
+            sft.changeSize(BPMratio / 4f, 0f, 1f, tile, 100, false);
         }
         if (material != null)
         {
             ScriptFloorTile sft = tile.GetComponent<ScriptFloorTile>();
             float BPMratio = 60f / musicController.getBPM();
-            sft.changeColor(BPMratio, 0f, material, tile, 0, 1);
-            sft.changeSize(BPMratio, 0f, tile, 0, 1);
+            sft.changeColor(BPMratio, 0f, material, tile, 0, priority:1);
+            sft.changeSize(BPMratio, 0f, 1f,tile, 0, priority: 1);
         }
 
     }
