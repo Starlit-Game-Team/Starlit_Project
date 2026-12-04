@@ -545,7 +545,7 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-  - beatNumber: 0.25
+  - beatNumber: 2
     onBeat:
       m_PersistentCalls:
         m_Calls:

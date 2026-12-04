@@ -1,0 +1,41 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[CreateAssetMenu(menuName = "InputManagerSO")]
+public class InputManagerSO : ScriptableObject
+{
+    Controls myInputs;
+    public event Action OnMove;
+    public event Action OnExecute;
+    public event Action OnAttackStar;
+    public event Action OnDefenseStar;
+    public event Action OnAgilityStar;
+    private void OnEnable()
+    {
+        myInputs = new Controls();
+        myInputs.Gameplay.Enable();
+        myInputs.Gameplay.AttackStar.started += AttackStar; 
+        myInputs.Gameplay.Move.started += Move;
+        myInputs.Gameplay.DefenseStar.started += DefenseStar;
+        myInputs.Gameplay.AgilityStar.started += AgilityStar;
+        Debug.Log("InputManagerSO OnEnable");
+    }
+
+    private void AttackStar(InputAction.CallbackContext ctx)
+    {
+        OnAttackStar?.Invoke();
+    }
+    private void Move(InputAction.CallbackContext ctx)
+    {
+        OnMove?.Invoke();
+    }
+    private void DefenseStar(InputAction.CallbackContext ctx)
+    {
+        OnDefenseStar?.Invoke();
+    }
+    private void AgilityStar(InputAction.CallbackContext ctx)
+    {
+        OnAgilityStar?.Invoke();
+    }
+}
