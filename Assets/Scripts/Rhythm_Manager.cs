@@ -80,11 +80,14 @@ public class Intervals
     const int MAX_INTERVALS = 8;
     [SerializeField] public float beatDivision;
     [SerializeField] private UnityEvent onBeat;
+    
+    [SerializeField] private UnityEvent onWrongBeat;
+    [SerializeField] private UnityEvent onCorrectBeat;
     private int beatNumber = 0;
     private bool catchUp = false;
     // private bool songMode = false;
     private bool newBeat = false;
-    private float movementThreshold = 0.15f;
+    private float movementThreshold = 0.1f;
     // private float actionThreshold = 0.05f;
     private int lastInterval  = 0;
     // private int currentIntervalId = 0;
@@ -132,7 +135,7 @@ public class Intervals
         if (Mathf.Abs(intervalPos  - intervalLength) <  movementThreshold  || Mathf.Abs(intervalPos) < movementThreshold)
         {   
             
-            // onCorrectBeat.Invoke();
+            onCorrectBeat.Invoke();
             if ((intervalLength - intervalPos) < intervalLength - movementThreshold ){
                 // rm.songModeArray[ beatNumber ] = true;
                 Debug.Log("Correct Beat: " + beatNumber + "in interval position: " + intervalPos);
@@ -146,7 +149,7 @@ public class Intervals
         }
         else {
             Debug.Log("Wrong Beat: " + beatNumber + "in interval position: " + intervalPos);
-            // onWrongBeat.Invoke();
+            onWrongBeat.Invoke();
         }
     }
 }
