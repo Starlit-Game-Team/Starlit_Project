@@ -14,7 +14,7 @@ public class ScriptRythmUIHelper : MonoBehaviour
     Image imageCenter;
     Image imageAro;
 
-    ScriptMusicBeat musicBeat;
+    // ScriptMusicBeat musicBeat;
     float timer = 0;
     float lastTempoReceived = 1;
 
@@ -28,9 +28,9 @@ public class ScriptRythmUIHelper : MonoBehaviour
     {
         imageCenter = GetComponent<Image>();
         imageAro = aro.GetComponent<Image>();
-        musicBeat = FindAnyObjectByType<ScriptMusicBeat>();
+        // musicBeat = FindAnyObjectByType<ScriptMusicBeat>();
         //ScriptMusicBeat.audioStarted += startSync;
-        ScriptMusicBeat.beatStarted += updateTempo;
+        // ScriptMusicBeat.beatStarted += updateTempo;
         move.action.started += checkInput;
 
 
@@ -46,7 +46,7 @@ public class ScriptRythmUIHelper : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        imageCenter.color = musicBeat.onTempo() ? colorAccept : colorDefault;
+        // imageCenter.color = musicBeat.onTempo() ? colorAccept : colorDefault;
         /*if(imageCenter.color == colorAccept) //esto es porque quiero ver cuantos frames ocupa un resultado positivo
         {
             i++;
@@ -69,10 +69,10 @@ public class ScriptRythmUIHelper : MonoBehaviour
     }*/
     private void updateTempo(float tempo)
     {
-        lastTempoReceived = musicBeat.getTempo();
+        // lastTempoReceived = musicBeat.getTempo();
         timer = lastTempoReceived;
         debug = true;
-        musicBeat.onTempo();
+        // musicBeat.onTempo();
         GetComponent<AudioSource>().Play();
         
     }

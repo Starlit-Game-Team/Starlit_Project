@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class PlayerTest : MonoBehaviour
+public class PlayerRhythm : MonoBehaviour
 {
     
     [SerializeField] private InputManagerSO inputManager;
@@ -9,14 +9,29 @@ public class PlayerTest : MonoBehaviour
     [SerializeField] private AudioClip onWrongBeatAudio;
     [SerializeField] private AudioClip onCorrectBeatAudio;
     private AudioSource audioSource;
+    private ScriptMovimiento scriptMovimiento;
 
     void OnEnable()
     {
-        // inputManager.OnMove += Move;
-        // inputManager.OnAttackStar += Attack;
-        // inputManager.OnDefenseStar += Defense;
-        // inputManager.OnAgilityStar += Agility;
+        // if (rhythmManager.intervals[0] != null)
+        // {
+        //     Debug.Log("PlayerRhythm OnEnable" + rhythmManager.intervals[0].beatDivision);
+        //     rhythmManager.intervals[0].onCorrectBeat.AddListener(OnCorrectBeat);
+        //     rhythmManager.intervals[0].onWrongBeat.AddListener(OnWrongBeat);
+        // }
         audioSource = GetComponent<AudioSource>();
+        scriptMovimiento = GetComponent<ScriptMovimiento>();
+    }
+
+    void OnDisable()
+    {
+        // if (rhythmManager.intervals[0] != null)
+        // {
+        //     Debug.Log("PlayerRhythm OnDisable " + rhythmManager.intervals.Length);
+        //     Debug.Log("Removing listeners from rhythmManager.intervals[0]");
+        //     rhythmManager.intervals[0].onCorrectBeat.RemoveListener(OnCorrectBeat);
+        //     rhythmManager.intervals[0].onWrongBeat.RemoveListener(OnWrongBeat);
+        // }
     }
     void Start()
     {

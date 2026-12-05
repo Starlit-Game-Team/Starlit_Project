@@ -5,7 +5,7 @@ public class Rhythm_Manager : MonoBehaviour
 {
     [SerializeField] private float bpm;
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private Intervals[] intervals;
+    [SerializeField] public Intervals[] intervals;
     [SerializeField] private InputManagerSO inputManager;
     [SerializeField] private float mainBeatDivision = 1f;
     [SerializeField] private float movementDivision = 0.5f;
@@ -34,7 +34,7 @@ public class Rhythm_Manager : MonoBehaviour
         }
     }
     
-    private void CheckOnBeatMove()
+    private void CheckOnBeatMove(Vector2 direction)
     {
         foreach (Intervals interval in intervals)
         {
@@ -44,50 +44,31 @@ public class Rhythm_Manager : MonoBehaviour
                 float intervalLength = interval.GetIntervalLength(bpm);
                 float intervalPos = time % intervalLength;
                 Debug.Log("Checking On Beat Move for interval with beatDivision: " + interval.beatDivision);
-                interval.CheckOnBeat(intervalPos, intervalLength);
+                interval.CheckOnBeatMove(intervalPos, intervalLength, direction);
             }
         }
     }
-    
-    public void CheckOnBeat()
+    public float getBPM()
     {
-        // float time = (float)rm.audioSource.timeSamples / rm.audioSource.clip.frequency;
-        // float sampledTime = rm.audioSource.timeSamples /(rm.audioSource.clip.frequency * GetIntervalLength(rm.bpm));
-
-        // float intervalLength = GetIntervalLength(bpm);
-        // float intervalPos = time % intervalLength;
-        // if (Mathf.Abs(intervalPos  - intervalLength) < threshold  || Mathf.Abs(intervalPos) < threshold)
-        // {  
-        //     // onCorrectBeat.Invoke();
-        //     // songMode = true;
-        //     if ((intervalLength - intervalPos) < intervalLength - threshold )
-        //     {
-        //         Debug.Log("Correct Beat");
-        //         // newBeat = false;
-        //     }
-        // }
-        // else
-        // {
-        //     // onWrongBeat.Invoke();
-        // }
+        return bpm;
     }
 }
 
 [System.Serializable]
 public class Intervals
 {
-    const float FULL_MEASURE = 1.0f;
+    const float MINIMUM_BEAT = 2.0f;
     const int MAX_INTERVALS = 8;
     [SerializeField] public float beatDivision;
     [SerializeField] private UnityEvent onBeat;
     
-    [SerializeField] private UnityEvent onWrongBeat;
-    [SerializeField] private UnityEvent onCorrectBeat;
+    public UnityEvent onWrongBeat;
+    public UnityEvent onCorrectBeat;
     private int beatNumber = 0;
     private bool catchUp = false;
     // private bool songMode = false;
     private bool newBeat = false;
-    private float movementThreshold = 0.1f;
+    private float movementThreshold = 0.05f;
     // private float actionThreshold = 0.05f;
     private int lastInterval  = 0;
     // private int currentIntervalId = 0;
@@ -102,7 +83,7 @@ public class Intervals
         {
             if(!catchUp) {
                 lastInterval = Mathf.FloorToInt(intervalId);
-                if(beatDivision == FULL_MEASURE){
+                if(beatDivision == MINIMUM_BEAT){
                     beatNumber = (beatNumber + 1) % MAX_INTERVALS;
                 }
                 newBeat = true;
@@ -121,7 +102,7 @@ public class Intervals
         if(Mathf.FloorToInt(intervalId) != lastInterval)
         {
             lastInterval = Mathf.FloorToInt(intervalId);
-            if(beatDivision == FULL_MEASURE){
+            if(beatDivision == MINIMUM_BEAT){
                 beatNumber = (beatNumber + 1) % MAX_INTERVALS;
             }
             catchUp = true;
@@ -129,22 +110,17 @@ public class Intervals
             onBeat.Invoke();
         }
     }
-    public void CheckOnBeat(float intervalPos, float intervalLength)
+    public void CheckOnBeatMove(float intervalPos, float intervalLength, Vector2 direction)
     {
         Debug.Log("Checking On Beat for interval with beatDivision: " + beatDivision + ", Interval Position: " + intervalPos + ", Interval Length: " + intervalLength);
         if (Mathf.Abs(intervalPos  - intervalLength) <  movementThreshold  || Mathf.Abs(intervalPos) < movementThreshold)
         {   
-            
             onCorrectBeat.Invoke();
-            if ((intervalLength - intervalPos) < intervalLength - movementThreshold ){
-                // rm.songModeArray[ beatNumber ] = true;
-                Debug.Log("Correct Beat: " + beatNumber + "in interval position: " + intervalPos);
-
+            if ((intervalLength - intervalPos) < intervalLength - movementThreshold ){                
+                Debug.Log("Correct Beat posterior: " + beatNumber + "in interval position: " + intervalPos);
             }
             else{
-                Debug.Log("Correct Beat: " + (beatNumber - 1) + "in interval position: " + intervalPos);
-
-            // Beat_manager.instance.songModeArray[ beatNumber -1] = true;
+                Debug.Log("Correct Beat anterior: " + (beatNumber - 1) + "in interval position: " + intervalPos);
             }
         }
         else {

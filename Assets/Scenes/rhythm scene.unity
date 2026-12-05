@@ -400,7 +400,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!82 &678442396
 AudioSource:
   m_ObjectHideFlags: 0
@@ -412,9 +412,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 092de04d626762a46b3818bcdd49e9d3, type: 3}
+  m_Resource: {fileID: 8300000, guid: 2189f2cd2db5a6b45bbd394cf744a80b, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.403
+  m_Volume: 0.161
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -510,7 +510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0966cf663cf57b647997d6da3dbbed16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rhythm_Manager
-  bpm: 130
+  bpm: 148
   audioSource: {fileID: 678442396}
   intervals:
   - beatDivision: 1
@@ -747,8 +747,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61581fcd8988b2c44b47138ece42589b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTest
-  inputManager: {fileID: 0}
-  rhythmManager: {fileID: 0}
+  inputManager: {fileID: 11400000, guid: a704947d4d9c5a94880456bb60262abd, type: 2}
+  rhythmManager: {fileID: 678442397}
   onWrongBeatAudio: {fileID: 8300000, guid: 5eabc284ce5a2fe4ba2277a7d7a9979d, type: 3}
   onCorrectBeatAudio: {fileID: 8300000, guid: 6d89efeb04719b74083df087a7d54c2e, type: 3}
 --- !u!4 &875334583
