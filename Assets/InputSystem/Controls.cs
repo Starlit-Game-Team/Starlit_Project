@@ -136,6 +136,15 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Debug"",
+                    ""type"": ""Button"",
+                    ""id"": ""2736ced5-3213-4c15-84d2-0b1d1e20e1b2"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -303,6 +312,17 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""action"": ""AgilityStar"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c5054cf0-2d42-4c4e-b398-96311a8a066d"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Debug"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -316,6 +336,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         m_Gameplay_AttackStar = m_Gameplay.FindAction("AttackStar", throwIfNotFound: true);
         m_Gameplay_DefenseStar = m_Gameplay.FindAction("DefenseStar", throwIfNotFound: true);
         m_Gameplay_AgilityStar = m_Gameplay.FindAction("AgilityStar", throwIfNotFound: true);
+        m_Gameplay_Debug = m_Gameplay.FindAction("Debug", throwIfNotFound: true);
     }
 
     ~@Controls()
@@ -401,6 +422,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_AttackStar;
     private readonly InputAction m_Gameplay_DefenseStar;
     private readonly InputAction m_Gameplay_AgilityStar;
+    private readonly InputAction m_Gameplay_Debug;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -432,6 +454,10 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Gameplay/AgilityStar".
         /// </summary>
         public InputAction @AgilityStar => m_Wrapper.m_Gameplay_AgilityStar;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/Debug".
+        /// </summary>
+        public InputAction @Debug => m_Wrapper.m_Gameplay_Debug;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -473,6 +499,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @AgilityStar.started += instance.OnAgilityStar;
             @AgilityStar.performed += instance.OnAgilityStar;
             @AgilityStar.canceled += instance.OnAgilityStar;
+            @Debug.started += instance.OnDebug;
+            @Debug.performed += instance.OnDebug;
+            @Debug.canceled += instance.OnDebug;
         }
 
         /// <summary>
@@ -499,6 +528,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @AgilityStar.started -= instance.OnAgilityStar;
             @AgilityStar.performed -= instance.OnAgilityStar;
             @AgilityStar.canceled -= instance.OnAgilityStar;
+            @Debug.started -= instance.OnDebug;
+            @Debug.performed -= instance.OnDebug;
+            @Debug.canceled -= instance.OnDebug;
         }
 
         /// <summary>
@@ -574,5 +606,12 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAgilityStar(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Debug" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDebug(InputAction.CallbackContext context);
     }
 }

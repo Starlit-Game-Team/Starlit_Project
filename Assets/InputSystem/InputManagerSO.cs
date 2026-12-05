@@ -11,6 +11,9 @@ public class InputManagerSO : ScriptableObject
     public event Action OnAttackStar;
     public event Action OnDefenseStar;
     public event Action OnAgilityStar;
+    
+    //debug button
+    public event Action OnDebug;
     private void OnEnable()
     {
         myInputs = new Controls();
@@ -19,6 +22,11 @@ public class InputManagerSO : ScriptableObject
         myInputs.Gameplay.Move.started += Move;
         myInputs.Gameplay.DefenseStar.started += DefenseStar;
         myInputs.Gameplay.AgilityStar.started += AgilityStar;
+
+        //
+        myInputs.Gameplay.Debug.started += DebugInput;
+        //
+        
         Debug.Log("InputManagerSO OnEnable");
     }
 
@@ -37,5 +45,9 @@ public class InputManagerSO : ScriptableObject
     private void AgilityStar(InputAction.CallbackContext ctx)
     {
         OnAgilityStar?.Invoke();
+    }
+    private void DebugInput(InputAction.CallbackContext ctx)
+    {
+        OnDebug?.Invoke();
     }
 }

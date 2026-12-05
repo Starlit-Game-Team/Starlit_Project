@@ -151,8 +151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b2d38e6d15bb84e9e807bf95205562, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PulseToBeat
-  pulseSize: 1.5
-  pulseSpeed: 2
+  pulseSize: 1.2
+  pulseSpeed: 4
 --- !u!65 &282358785
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -400,7 +400,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!82 &678442396
 AudioSource:
   m_ObjectHideFlags: 0
@@ -412,11 +412,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 092de04d626762a46b3818bcdd49e9d3, type: 3}
+  m_Resource: {fileID: 8300000, guid: a06d9aafc1c1b9142bba9a56c83f17fa, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.403
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -510,26 +510,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0966cf663cf57b647997d6da3dbbed16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rhythm_Manager
-  bpm: 130
+  bpm: 120
   audioSource: {fileID: 678442396}
   intervals:
-  - beatNumber: 1
-    onBeat:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1354938316}
-          m_TargetAssemblyTypeName: PulseToBeat, Assembly-CSharp
-          m_MethodName: Pulse
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - beatNumber: 0.5
+  - beatDivision: 1
     onBeat:
       m_PersistentCalls:
         m_Calls:
@@ -545,7 +529,27 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-  - beatNumber: 2
+  - beatDivision: 0.5
+    onBeat:
+      m_PersistentCalls:
+        m_Calls: []
+  - beatDivision: 2
+    onBeat:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1354938316}
+          m_TargetAssemblyTypeName: PulseToBeat, Assembly-CSharp
+          m_MethodName: Pulse
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - beatDivision: 0.25
     onBeat:
       m_PersistentCalls:
         m_Calls:
@@ -561,26 +565,25 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-  - beatNumber: 0.125
+  - beatDivision: 0
     onBeat:
       m_PersistentCalls:
         m_Calls: []
-  - beatNumber: 0
+  - beatDivision: 0
     onBeat:
       m_PersistentCalls:
         m_Calls: []
-  - beatNumber: 0
+  - beatDivision: 0
     onBeat:
       m_PersistentCalls:
         m_Calls: []
-  - beatNumber: 0
+  - beatDivision: 0
     onBeat:
       m_PersistentCalls:
         m_Calls: []
-  - beatNumber: 0
-    onBeat:
-      m_PersistentCalls:
-        m_Calls: []
+  inputManager: {fileID: 11400000, guid: a704947d4d9c5a94880456bb60262abd, type: 2}
+  mainBeatDivision: 1
+  movementDivision: 0.5
 --- !u!4 &678442398
 Transform:
   m_ObjectHideFlags: 0
@@ -591,6 +594,52 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 225.54163, y: 355.95837, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &830846459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 830846461}
+  - component: {fileID: 830846460}
+  m_Layer: 0
+  m_Name: LevelControler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &830846460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830846459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282b7473424abac4b88134bfee5ecc87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelController
+  inputManager: {fileID: 11400000, guid: a704947d4d9c5a94880456bb60262abd, type: 2}
+  rhythmManager: {fileID: 678442397}
+--- !u!4 &830846461
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830846459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 225.88808, y: 356.37372, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -629,7 +678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PulseToBeat
   pulseSize: 1.5
-  pulseSpeed: 6
+  pulseSpeed: 10
 --- !u!65 &1136316153
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -756,7 +805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PulseToBeat
   pulseSize: 1.15
-  pulseSpeed: 4
+  pulseSpeed: 6
 --- !u!65 &1354938317
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -987,3 +1036,4 @@ SceneRoots:
   - {fileID: 1354938320}
   - {fileID: 1136316156}
   - {fileID: 282358788}
+  - {fileID: 830846461}
