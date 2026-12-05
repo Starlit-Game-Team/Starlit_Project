@@ -44,15 +44,15 @@ public class ScriptDanceFloorController : MonoBehaviour
 
     private GameObject[][] F_CreateFloor(Vector2Int size, float distance, GameObject go)
     {
-        GameObject[][] matrix = new GameObject[size.y][];
+        GameObject[][] matrix = new GameObject[size[0]][];
         for (int i = 0; i < size[0]; i++)
         {
-            matrix[i] = new GameObject[size.x];
+            matrix[i] = new GameObject[size[1]];
             for (int j = 0; j < size[1]; j++)
             {
-                Vector3 dist = new Vector3((j* distance) -(distance * (size.x-1)/2),
+                Vector3 dist = new Vector3((j* distance) -(distance * (size[1] -1)/2),
                     0.05f,
-                    (i * distance) - (distance * (size.y - 1) / 2));
+                    (i * distance) - (distance * (size[0] - 1) / 2));
                 GameObject goinst = Instantiate(go, dist, Quaternion.identity, transform);
                 goinst.name = $"Tile [{i},{j}]";
                 matrix[i][j] = goinst;
@@ -129,11 +129,11 @@ public class ScriptDanceFloorController : MonoBehaviour
         }
         else if (direction == Vector2.left)
         {
-            return tileFloorMatrix[Random.Range(0, tileFloorMatrix[0].Length)][tileFloorMatrix.Length - 1];
+            return tileFloorMatrix[Random.Range(0, tileFloorMatrix.Length)][tileFloorMatrix[0].Length - 1];
         }
         else if (direction == Vector2.right)
         {
-            return tileFloorMatrix[Random.Range(0, tileFloorMatrix[0].Length)][0];
+            return tileFloorMatrix[Random.Range(0, tileFloorMatrix.Length)][0];
         }
         return null;
 
