@@ -64,6 +64,11 @@ public class PlayerProyectile : MonoBehaviour
 
         }
         //TODO: el efecto que le queramos hacer al enemigo
+        ScriptBoss bossScript = boss.GetComponent<ScriptBoss>();
+        if(bossScript != null)
+        {
+            bossScript.damage(1);
+        }
         Destroy(gameObject);
     }
 }

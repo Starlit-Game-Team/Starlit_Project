@@ -22,11 +22,7 @@ public class ScriptBasicEnemy : MonoBehaviour
     GameObject lastTile;
 
 
-    private void Awake()
-    {
-        
-
-    }
+   
 
 
 
