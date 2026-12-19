@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Linq;
+using System.Collections.Generic;
 
 
 public class PlayerRhythm : MonoBehaviour
@@ -8,19 +10,26 @@ public class PlayerRhythm : MonoBehaviour
     [SerializeField] private Rhythm_Manager rhythmManager;
     [SerializeField] private AudioClip onWrongBeatAudio;
     [SerializeField] private AudioClip onCorrectBeatAudio;
+    [SerializeField] private AudioClip onWrongBeatActionAudio;
+    [SerializeField] private AudioClip onCorrectBeatActionAudio;
     private AudioSource audioSource;
     private ScriptMovimiento scriptMovimiento;
 
     void OnEnable()
     {
-        // if (rhythmManager.intervals[0] != null)
-        // {
-        //     Debug.Log("PlayerRhythm OnEnable" + rhythmManager.intervals[0].beatDivision);
-        //     rhythmManager.intervals[0].onCorrectBeat.AddListener(OnCorrectBeat);
-        //     rhythmManager.intervals[0].onWrongBeat.AddListener(OnWrongBeat);
-        // }
+        if (rhythmManager.intervals != null )
+        {
+            Intervals movementInterval = rhythmManager.intervals.FirstOrDefault(i => i.beatDivision == rhythmManager.mainBeatDivision);
+            Debug.Log("PlayerRhythm OnEnable" + movementInterval.beatDivision);
+            movementInterval.onCorrectBeat.AddListener(OnCorrectBeatMove);
+            movementInterval.onWrongBeat.AddListener(OnWrongBeatMove);
+            Intervals actionInterval = rhythmManager.intervals.FirstOrDefault(i => i.beatDivision == rhythmManager.actionDivision);
+            actionInterval.onCorrectBeat.AddListener(OnCorrectBeatAction);
+            actionInterval.onWrongBeat.AddListener(OnWrongBeatAction);
+        }
         audioSource = GetComponent<AudioSource>();
         scriptMovimiento = GetComponent<ScriptMovimiento>();
+        
     }
 
     void OnDisable()
@@ -50,7 +59,7 @@ public class PlayerRhythm : MonoBehaviour
             audioSource.PlayOneShot(clip);
         }
     }
-    public void OnCorrectBeat()
+    public void OnCorrectBeatMove()
     {
         Debug.Log("PlayerTest: Correct Beat!");
         if (onCorrectBeatAudio != null)
@@ -58,12 +67,28 @@ public class PlayerRhythm : MonoBehaviour
             PlaySound(onCorrectBeatAudio);
         }
     }
-    public void OnWrongBeat()
+    public void OnWrongBeatMove()
     {
         Debug.Log("PlayerTest: Wrong Beat!");
         if (onWrongBeatAudio != null)
         {
             PlaySound(onWrongBeatAudio);
+        }
+    }
+    public void OnCorrectBeatAction()
+    {
+        Debug.Log("PlayerTest: Correct Beat Action!");
+        if (onCorrectBeatActionAudio != null)
+        {
+            PlaySound(onCorrectBeatActionAudio);
+        }
+    }
+    public void OnWrongBeatAction()
+    {
+        Debug.Log("PlayerTest: Wrong Beat Action!");
+        if (onWrongBeatActionAudio != null)
+        {
+            PlaySound(onWrongBeatActionAudio);
         }
     }
 }

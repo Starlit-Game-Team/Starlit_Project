@@ -18,14 +18,13 @@ public class ScriptMovimiento : MonoBehaviour
     {
         controller = FindAnyObjectByType<ScriptDanceFloorController>();
         // musicController = FindAnyObjectByType<ScriptMusicBeat>();
-        inputManager.OnMove += TryMove;  
+        inputManager.OnMove += TryMove;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         tileCurrentlyOn = controller.getAnyTile();
         
-        // inputManager.OnMove += Move;
         // inputManager.OnAttackStar += Attack;
         // inputManager.OnDefenseStar += Defense;
         // inputManager.OnAgilityStar += Agility;
