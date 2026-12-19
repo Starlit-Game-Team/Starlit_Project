@@ -16,6 +16,8 @@ public class GestorSelector2D : MonoBehaviour
     private NivelSelector2D[] niveles;
     private NivelSelector2D nivelSeleccionado;
 
+    private bool cargandoEscena;
+
     private void Start()
     {
         niveles = GetComponentsInChildren<NivelSelector2D>();
@@ -60,7 +62,7 @@ public class GestorSelector2D : MonoBehaviour
 
     private void ComprobarConfirmacion()
     {
-        if (nivelSeleccionado == null)
+        if (cargandoEscena || nivelSeleccionado == null)
             return;
 
         if (accionConfirmar == null || accionConfirmar.action == null)
@@ -68,7 +70,7 @@ public class GestorSelector2D : MonoBehaviour
 
         if (accionConfirmar.action.WasPerformedThisFrame())
         {
-            Debug.Log("Nivel confirmado: " + nivelSeleccionado.gameObject.name);
+            cargandoEscena = nivelSeleccionado.ConfirmarNivel();
         }
     }
 }

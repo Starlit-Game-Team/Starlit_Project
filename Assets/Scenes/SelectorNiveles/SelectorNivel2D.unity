@@ -247,6 +247,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Nivel3
       objectReference: {fileID: 0}
+    - target: {fileID: 3376593700487768682, guid: 393d12a21eca95e45bce683168c92214, type: 3}
+      propertyPath: escenaDestino
+      value: Assets/Scenes/SelectorNiveles/CombatePrueba.unity
+      objectReference: {fileID: 0}
     - target: {fileID: 9046709970602812814, guid: 393d12a21eca95e45bce683168c92214, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.12
@@ -311,6 +315,10 @@ PrefabInstance:
     - target: {fileID: 3133473238944990779, guid: 393d12a21eca95e45bce683168c92214, type: 3}
       propertyPath: m_Name
       value: Nivel2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3376593700487768682, guid: 393d12a21eca95e45bce683168c92214, type: 3}
+      propertyPath: escenaDestino
+      value: Assets/Scenes/SelectorNiveles/CombatePrueba.unity
       objectReference: {fileID: 0}
     - target: {fileID: 9046709970602812814, guid: 393d12a21eca95e45bce683168c92214, type: 3}
       propertyPath: m_LocalScale.x
@@ -695,6 +703,10 @@ PrefabInstance:
     - target: {fileID: 3133473238944990779, guid: 393d12a21eca95e45bce683168c92214, type: 3}
       propertyPath: m_Name
       value: Nivel1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3376593700487768682, guid: 393d12a21eca95e45bce683168c92214, type: 3}
+      propertyPath: escenaDestino
+      value: Assets/Scenes/SelectorNiveles/CombatePrueba.unity
       objectReference: {fileID: 0}
     - target: {fileID: 9046709970602812814, guid: 393d12a21eca95e45bce683168c92214, type: 3}
       propertyPath: m_LocalPosition.x
