@@ -77,7 +77,7 @@ public class ScriptMovimiento : MonoBehaviour
             ScriptFloorTile sft = tile.GetComponent<ScriptFloorTile>();
             float BPMratio = 60f / musicController.getBPM();
             sft.changeColor(BPMratio, 0f, material, tile, 0, priority:1);
-            sft.changeSize(BPMratio, 0f, 1f,tile, 0, priority: 1);
+            sft.changeSize(BPMratio, 0f, 1f,tile, 0);
         }
 
     }

@@ -30,14 +30,14 @@ public class ScriptMeteorite : MonoBehaviour
         currentTile = movementController.getTileCurrentlyOn().GetComponent<ScriptFloorTile>();
         float duration = (60f/musicController.getBPM()) * ((float)beatTimer + 1f);
         currentTile.changeColor(duration, 0, tileMaterial, currentTile.gameObject, priority: 2);
-        currentTile.changeSize(duration, 0, 3, currentTile.gameObject, priority: 2);
+        currentTile.changeSize(duration, 0, 3, currentTile.gameObject);
         foreach (GameObject tile in currentTile.getAllNeigbours())
         {
             if(tile != null)
             {
                 ScriptFloorTile tileS = tile.GetComponent<ScriptFloorTile>();
                 tileS.changeColor(duration, 0, tileMaterial, currentTile.gameObject, priority: 2);
-                tileS.changeSize(duration, 0, 2, currentTile.gameObject, priority: 2);
+                tileS.changeSize(duration, 0, 2, currentTile.gameObject);
             }
         }
 
@@ -90,7 +90,7 @@ public class ScriptMeteorite : MonoBehaviour
         
 
         currentTile.changeColor(BPM/4f, 0, tileMaterial, currentTile.gameObject,4, true, priority: 2);
-        currentTile.changeSize(BPM / 4f, 0, 4, currentTile.gameObject, 4, true, priority: 2);
+        currentTile.changeSize(BPM / 4f, 0, 4, currentTile.gameObject, 4, true);
         while (timer > 0)
         {
             yield return null;

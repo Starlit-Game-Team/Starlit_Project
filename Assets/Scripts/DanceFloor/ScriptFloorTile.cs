@@ -1,7 +1,10 @@
+using Structures;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class ScriptFloorTile : MonoBehaviour
@@ -112,33 +115,58 @@ public class ScriptFloorTile : MonoBehaviour
     #region effects
     #region color
     int colorLock = -1;
-    Coroutine ChangeColorCoroutineSaver;
+    
+    List<ColorCoroutineInfo> ccl = new List<ColorCoroutineInfo>();  //ccl -> color coroutine list
+    #region ccl manipulation
+    private void addCCL(ColorCoroutineInfo cci)
+    {
+        int priority = cci.priority;
+        int i = 0;
+        for(i = 0; i<ccl.Count; i++)
+        {
+            if (ccl[i].priority < priority)
+            {
+                break;
+            }
+        }
+        ccl.Insert(i, cci);
+        updateCCL();
+    }
+    private void removeCCL(ColorCoroutineInfo cci)
+    {
+        if(ccl.IndexOf(cci) != -1)
+        {
+            ccl.Remove(cci);
+        }
+
+
+        updateCCL();
+    }
+
+
+    private void updateCCL()
+    {
+        if (ccl.Count == 0)
+        {
+            ChangeMaterial(Materials[0]);
+        }
+        else { 
+            Material m = ccl[0].material;
+            ChangeMaterial(m == null ? Materials[1] : m);
+        }
+        
+    }
+    #endregion
     public void changeColor(float time, float delay, Material material, GameObject originN, int distance = 0, bool squared = false, int priority = -1)
     {
-        if (colorLock>priority)
-        {
-            return;
-        }
-        if(material == null)
-        {
-            material = Materials[1];
-        }
-        /*if (ChangeColorCoroutineSaver == null)
-        {
-            ChangeColorCoroutineSaver = StartCoroutine(ChangeColorCoroutine(time, delay, material, originN, repeatWave));
-        }*/
-
-        if(ChangeColorCoroutineSaver != null )
-        {
-            StopCoroutine(ChangeColorCoroutineSaver);
-        }
+        
         if (squared)
         {
-            ChangeColorCoroutineSaver = StartCoroutine(ChangeColorSquaredCoroutine(time, delay, material, originN, distance, priority));
+            StartCoroutine(ChangeColorSquaredCoroutine(time, delay, material, originN, distance, priority));
         }
         else
         {
-            ChangeColorCoroutineSaver = StartCoroutine(ChangeColorCoroutine(time, delay, material, originN, distance, priority));
+            StartCoroutine(ChangeColorCoroutine(time, delay, material, originN, distance, priority));
         }
 
 
@@ -147,7 +175,11 @@ public class ScriptFloorTile : MonoBehaviour
     {
         colorLock = priority;
         yield return new WaitForSeconds(delay);
-        ChangeMaterial(material);
+        //ChangeMaterial(material);
+        ColorCoroutineInfo myCCI = new ColorCoroutineInfo(material, priority);
+        addCCL(myCCI);
+
+
         yield return new WaitForSeconds(time);
         ChangeMaterial(Materials[0]);
         if (distance>0)
@@ -200,14 +232,15 @@ public class ScriptFloorTile : MonoBehaviour
             }
 
         }
-        colorLock = -1;
-        ChangeColorCoroutineSaver = null;
+        removeCCL(myCCI);
     }
     IEnumerator ChangeColorSquaredCoroutine(float time, float delay, Material material, GameObject originN, int distance, int priority = 0)
     {
         colorLock = priority;
         yield return new WaitForSeconds(delay);
-        ChangeMaterial(material);
+        //ChangeMaterial(material);
+        ColorCoroutineInfo myCCI = new ColorCoroutineInfo(material, priority);
+        addCCL(myCCI);
         yield return new WaitForSeconds(time);
         ChangeMaterial(Materials[0]);
         if (distance > 0)
@@ -288,50 +321,43 @@ public class ScriptFloorTile : MonoBehaviour
             }
 
         }
-        colorLock = -1;
-        ChangeColorCoroutineSaver = null;
+        removeCCL(myCCI);
     }
 
     #endregion
 
     #region Size
-    int sizeLock = -1;
-    Coroutine ChangeSizeCoroutineSaver;
-    public void changeSize(float time, float delay, float sizeMultiplier, GameObject originN, int distance = 0, bool squared = false, int priority = -1)
+    public void changeSize(float time, float delay, float sizeMultiplier, GameObject originN, int distance = 0, bool squared = false)
     {
-        if (sizeLock > priority)
-        {
-            return;
-        }
-        /*if (ChangeSizeCoroutineSaver == null)
-        {
-            ChangeSizeCoroutineSaver = StartCoroutine(ChangeSizeCoroutine(time, delay, originN, repeatWave));
-        }*/
-        if (ChangeSizeCoroutineSaver != null)
-        {
-            StopCoroutine(ChangeSizeCoroutineSaver);
-        }
+        
+        
+        
         if (squared)
         {
-            ChangeSizeCoroutineSaver = StartCoroutine(ChangeSizeSquaredCoroutine(time, delay, sizeMultiplier, originN, distance, priority));
+            StartCoroutine(ChangeSizeSquaredCoroutine(time, delay, sizeMultiplier, originN, distance));
         }
         else
         {
-            ChangeSizeCoroutineSaver = StartCoroutine(ChangeSizeCoroutine(time, delay, sizeMultiplier, originN, distance, priority));
+            StartCoroutine(ChangeSizeCoroutine(time, delay, sizeMultiplier, originN, distance));
         }
     }
-    IEnumerator ChangeSizeCoroutine(float time, float delay, float sizeMultiplier, GameObject originN, int distance, int priority)
+    IEnumerator ChangeSizeCoroutine(float time, float delay, float sizeMultiplier, GameObject originN, int distance)
     {
-        sizeLock = priority;
         yield return new WaitForSeconds(delay);
         float timer = 0;
+        float modifiedHeight = 0;
         while(timer < time)
         {
-            transform.localScale = new Vector3(saveSize.x, saveSize.y * (sizeCurve.Evaluate(timer / time)* sizeMultiplier), saveSize.z);
+            //transform.localScale = new Vector3(saveSize.x, saveSize.y * (sizeCurve.Evaluate(timer / time)* sizeMultiplier), saveSize.z);
+
+            float currentModifiedHeight = (sizeCurve.Evaluate(timer / time) * sizeMultiplier) - modifiedHeight;
+            transform.localScale = transform.localScale + new Vector3(0, currentModifiedHeight, 0);
+            modifiedHeight += currentModifiedHeight;
+
             timer += Time.deltaTime;
             yield return null;
         }
-        transform.localScale = saveSize;
+        transform.localScale = transform.localScale - new Vector3(0, modifiedHeight, 0);
 
         if (distance > 0)
         {
@@ -346,7 +372,7 @@ public class ScriptFloorTile : MonoBehaviour
                     {
                         if (NeighbourTiles[0] != null)
                         {
-                            NeighbourTiles[0].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance-1, priority:priority);
+                            NeighbourTiles[0].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance-1);
                         }
 
                     }
@@ -354,7 +380,7 @@ public class ScriptFloorTile : MonoBehaviour
                     {
                         if (NeighbourTiles[2] != null)
                         {
-                            NeighbourTiles[2].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance-1, priority: priority);
+                            NeighbourTiles[2].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance-1);
                         }
                     }
                 }
@@ -365,14 +391,14 @@ public class ScriptFloorTile : MonoBehaviour
                 {
                     if (NeighbourTiles[1] != null)
                     {
-                        NeighbourTiles[1].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, priority: priority);
+                        NeighbourTiles[1].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1);
                     }
                 }
                 if (normalVectorFromOrigin.x <= 0)
                 {
                     if (NeighbourTiles[3] != null)
                     {
-                        NeighbourTiles[3].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, priority: priority);
+                        NeighbourTiles[3].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1);
                     }
                 }
 
@@ -383,21 +409,24 @@ public class ScriptFloorTile : MonoBehaviour
             }
 
         }
-        sizeLock = -1;
-        ChangeSizeCoroutineSaver = null;
     }
-    IEnumerator ChangeSizeSquaredCoroutine(float time, float delay, float sizeMultiplier, GameObject originN, int distance, int priority)
+    IEnumerator ChangeSizeSquaredCoroutine(float time, float delay, float sizeMultiplier, GameObject originN, int distance)
     {
-        sizeLock = priority;
         yield return new WaitForSeconds(delay);
         float timer = 0;
+        float modifiedHeight = 0;
         while (timer < time)
         {
-            transform.localScale = new Vector3(saveSize.x, saveSize.y * (sizeCurve.Evaluate(timer / time)* sizeMultiplier), saveSize.z);
+            //transform.localScale = new Vector3(saveSize.x, saveSize.y * (sizeCurve.Evaluate(timer / time)* sizeMultiplier), saveSize.z);
+
+            float currentModifiedHeight = (sizeCurve.Evaluate(timer / time) * sizeMultiplier) - modifiedHeight;
+            transform.localScale = transform.localScale + new Vector3(0, currentModifiedHeight, 0);
+            modifiedHeight += currentModifiedHeight;
+
             timer += Time.deltaTime;
             yield return null;
         }
-        transform.localScale = saveSize;
+        transform.localScale = transform.localScale - new Vector3(0, modifiedHeight, 0);
 
         if (distance > 0)
         {
@@ -415,7 +444,7 @@ public class ScriptFloorTile : MonoBehaviour
                         {
                             if (n != null)
                             {
-                                n.GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true, priority);
+                                n.GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true);
                             }
                         }
                     }
@@ -426,7 +455,7 @@ public class ScriptFloorTile : MonoBehaviour
                         index += normalVectorFromOrigin.x > 0 ? 1 : 0;
                         if (DiagonalNeighbourTiles[index] != null)
                         {
-                            DiagonalNeighbourTiles[index].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true, priority);
+                            DiagonalNeighbourTiles[index].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true);
                         }
 
                     }
@@ -441,14 +470,14 @@ public class ScriptFloorTile : MonoBehaviour
                     {
                         if (NeighbourTiles[1] != null)
                         {
-                            NeighbourTiles[1].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true, priority);
+                            NeighbourTiles[1].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true);
                         }
                     }
                     if (normalVectorFromOrigin.x <= 0)
                     {
                         if (NeighbourTiles[3] != null)
                         {
-                            NeighbourTiles[3].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier,originN, distance - 1, true, priority);
+                            NeighbourTiles[3].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier,originN, distance - 1, true);
                         }
                     }
                 }
@@ -458,14 +487,14 @@ public class ScriptFloorTile : MonoBehaviour
                     {
                         if (NeighbourTiles[0] != null)
                         {
-                            NeighbourTiles[0].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true, priority);
+                            NeighbourTiles[0].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true);
                         }
                     }
                     if (normalVectorFromOrigin.y <= 0)
                     {
                         if (NeighbourTiles[2] != null)
                         {
-                            NeighbourTiles[2].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true, priority);
+                            NeighbourTiles[2].GetComponent<ScriptFloorTile>().changeSize(time, delay, sizeMultiplier, originN, distance - 1, true);
                         }
                     }
                 }
@@ -477,8 +506,7 @@ public class ScriptFloorTile : MonoBehaviour
             }
 
         }
-        sizeLock = -1;
-        ChangeSizeCoroutineSaver = null;
+
     }
 
 
