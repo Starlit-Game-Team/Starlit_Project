@@ -78,10 +78,6 @@ public class ScriptBasicEnemy : MonoBehaviour
 
     private void hurtPlayer()
     {
-        ScriptLive sL = FindAnyObjectByType<ScriptLive>();
-        if (sL != null)
-        {
-            sL.addLive(damage*-1);
-        }
+        Actions.damagePlayer(damage);
     }
 }

@@ -64,7 +64,6 @@ public class ScriptCastSpells : MonoBehaviour
     private void addOrb(Direction OrbDir)
     {
         cast.Add(OrbDir);
-        Debug.Log($"orb number {Utilities.fromDirectionToInt(OrbDir)} casted");
         orbsAlive.Add(Instantiate(prefabOrbsUDLR[Utilities.fromDirectionToInt(OrbDir)], transform));
         bool anymatch = false;
 

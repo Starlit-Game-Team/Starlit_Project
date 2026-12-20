@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Linq;
-using TreeEditor;
 using UnityEngine;
 
 [RequireComponent(typeof(ScriptMovimiento))]
@@ -106,10 +105,6 @@ public class ScriptMeteorite : MonoBehaviour
 
     private void hurtPlayer()
     {
-        ScriptLive sL = FindAnyObjectByType<ScriptLive>();
-        if (sL != null)
-        {
-            sL.addLive(damage * -1);
-        }
+        Actions.damagePlayer(damage);
     }
 }
