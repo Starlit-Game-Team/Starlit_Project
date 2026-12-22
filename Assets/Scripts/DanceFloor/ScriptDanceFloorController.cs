@@ -30,8 +30,6 @@ public class ScriptDanceFloorController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
-
 
     }
 
@@ -44,15 +42,15 @@ public class ScriptDanceFloorController : MonoBehaviour
 
     private GameObject[][] F_CreateFloor(Vector2Int size, float distance, GameObject go)
     {
-        GameObject[][] matrix = new GameObject[size.y][];
+        GameObject[][] matrix = new GameObject[size[0]][];
         for (int i = 0; i < size[0]; i++)
         {
-            matrix[i] = new GameObject[size.x];
+            matrix[i] = new GameObject[size[1]];
             for (int j = 0; j < size[1]; j++)
             {
-                Vector3 dist = new Vector3((j* distance) -(distance * (size.x-1)/2),
+                Vector3 dist = new Vector3((j* distance) -(distance * (size[1] -1)/2),
                     0.05f,
-                    (i * distance) - (distance * (size.y - 1) / 2));
+                    (i * distance) - (distance * (size[0] - 1) / 2));
                 GameObject goinst = Instantiate(go, dist, Quaternion.identity, transform);
                 goinst.name = $"Tile [{i},{j}]";
                 matrix[i][j] = goinst;
@@ -78,15 +76,31 @@ public class ScriptDanceFloorController : MonoBehaviour
 
                 GameObject[] neighborarr =
                 {
-                    (i>0)? matrix[i-1][j]: null,
-                    (j>0)? matrix[i][j-1]: null,
                     (i<matrix.Length-1)? matrix[i+1][j]: null,
                     (j<matrix[i].Length-1)? matrix[i][j+1]: null,
+                    (i>0)? matrix[i-1][j]: null,
+                    (j>0)? matrix[i][j-1]: null,
+
+                };
+                /*
+                 * 0 --> UpperLeft
+                 * 1 --> UpperRight
+                 * 2 --> DownLeft
+                 * 3 --> DownRight
+                 */
+                GameObject[] diagNeighborarr =
+                {
+                    (j>0 && i<matrix.Length-1)? matrix[i+1][j-1]: null,
+                    (i<matrix.Length-1 && j<matrix[i].Length-1)? matrix[i+1][j+1]: null,
+                    (i>0 && j>0)? matrix[i-1][j-1]: null,
+                    (j<matrix[i].Length-1 && i>0)? matrix[i-1][j+1]: null,
+
+
 
                 };
 
                 ScriptFloorTile sft = matrix[i][j].GetComponent<ScriptFloorTile>();
-                sft.setNeigbours(neighborarr);
+                sft.setNeigbours(neighborarr, diagNeighborarr);
                 sft.setController(this);
 
 
@@ -100,6 +114,27 @@ public class ScriptDanceFloorController : MonoBehaviour
     public GameObject getAnyTile()
     {
         return tileFloorMatrix[Random.Range(0, tileFloorMatrix.Length)][Random.Range(0, tileFloorMatrix[0].Length)];
+    }
+    public GameObject getTileOpositeDirectionBorder(Vector2 direction) 
+    {
+        if(direction == Vector2.down)
+        {
+            return tileFloorMatrix[tileFloorMatrix.Length-1][Random.Range(0, tileFloorMatrix[tileFloorMatrix.Length-1].Length)];
+        }
+        else if (direction == Vector2.up)
+        {
+            return tileFloorMatrix[0][Random.Range(0, tileFloorMatrix[0].Length)];
+        }
+        else if (direction == Vector2.left)
+        {
+            return tileFloorMatrix[Random.Range(0, tileFloorMatrix.Length)][tileFloorMatrix[0].Length - 1];
+        }
+        else if (direction == Vector2.right)
+        {
+            return tileFloorMatrix[Random.Range(0, tileFloorMatrix.Length)][0];
+        }
+        return null;
+
     }
     public GameObject getNextMoveTile(GameObject tile, Vector2 move)
     {
