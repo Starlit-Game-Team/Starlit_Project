@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Tile
+  - Boss
+  - Shield
   layers:
   - Default
   - TransparentFX

@@ -14,7 +14,7 @@ public class ScriptRythmUIHelper : MonoBehaviour
     Image imageCenter;
     Image imageAro;
 
-    // ScriptMusicBeat musicBeat;
+    ScriptMusicBeat musicBeat;
     float timer = 0;
     float lastTempoReceived = 1;
 
@@ -28,10 +28,8 @@ public class ScriptRythmUIHelper : MonoBehaviour
     {
         imageCenter = GetComponent<Image>();
         imageAro = aro.GetComponent<Image>();
-        // musicBeat = FindAnyObjectByType<ScriptMusicBeat>();
-        //ScriptMusicBeat.audioStarted += startSync;
-        // ScriptMusicBeat.beatStarted += updateTempo;
-        move.action.started += checkInput;
+        musicBeat = FindAnyObjectByType<ScriptMusicBeat>();
+        
 
 
     }
@@ -41,23 +39,26 @@ public class ScriptRythmUIHelper : MonoBehaviour
         startScale = aro.transform.localScale.x;
         StartCoroutine(CoroutineAro());
     }
-    int i = 0;
     // Update is called once per frame
     void Update()
     {
         timer -= Time.deltaTime;
-        // imageCenter.color = musicBeat.onTempo() ? colorAccept : colorDefault;
-        /*if(imageCenter.color == colorAccept) //esto es porque quiero ver cuantos frames ocupa un resultado positivo
-        {
-            i++;
-        }
-        else if (i > 0)
-        {
-            Debug.Log(i);
-            i = 0;
-        }*/
+        imageCenter.color = musicBeat.onTempo() ? colorAccept : colorDefault;
+        
 
 
+    }
+    private void OnEnable()
+    {
+        ScriptMusicBeat.beatStarted += updateTempo;
+        ScriptMusicBeat.beatStartedWithoutDelay += beatSound;
+        move.action.started += checkInput;
+    }
+    private void OnDisable()
+    {
+        ScriptMusicBeat.beatStarted -= updateTempo;
+        ScriptMusicBeat.beatStartedWithoutDelay -= beatSound;
+        move.action.started -= checkInput;
     }
 
     /*private void startSync()
@@ -67,14 +68,18 @@ public class ScriptRythmUIHelper : MonoBehaviour
         
         
     }*/
-    private void updateTempo(float tempo)
+    private void updateTempo()
     {
-        // lastTempoReceived = musicBeat.getTempo();
+        
+        lastTempoReceived = musicBeat.getTempo();
         timer = lastTempoReceived;
         debug = true;
-        // musicBeat.onTempo();
-        GetComponent<AudioSource>().Play();
         
+        
+    }
+    private void beatSound()
+    {
+        GetComponent<AudioSource>().Play();
     }
     IEnumerator CoroutineAro()
     {
