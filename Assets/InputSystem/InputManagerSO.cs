@@ -6,12 +6,14 @@ using UnityEngine.InputSystem;
 public class InputManagerSO : ScriptableObject
 {
     Controls myInputs;
-    public event Action<Vector2> OnMove;
-    public event Action OnExecute;
-    public event Action OnAttackStar;
-    public event Action OnDefenseStar;
-    public event Action OnAgilityStar;
     
+    const int ATTACK = 0, DEFENSE = 1, AGILITY = 2;
+    public event Action<Vector2> OnMove;
+    public event Action<int> OnExecute;
+    public event Action<int> OnAttackStar;
+    public event Action<int> OnDefenseStar;
+    public event Action<int> OnAgilityStar;
+
     //debug button
     public event Action OnDebug;
     private void OnEnable()
@@ -41,9 +43,9 @@ public class InputManagerSO : ScriptableObject
         //
     }
 
-    private void AttackStar(InputAction.CallbackContext ctx)
+    private void AttackStar(InputAction.CallbackContext obj)
     {
-        OnAttackStar?.Invoke();
+        OnAttackStar?.Invoke(ATTACK);
     }
     private void Move(InputAction.CallbackContext ctx)
     {
@@ -51,11 +53,11 @@ public class InputManagerSO : ScriptableObject
     }
     private void DefenseStar(InputAction.CallbackContext ctx)
     {
-        OnDefenseStar?.Invoke();
+        OnDefenseStar?.Invoke(DEFENSE);
     }
     private void AgilityStar(InputAction.CallbackContext ctx)
     {
-        OnAgilityStar?.Invoke();
+        OnAgilityStar?.Invoke(AGILITY);
     }
     private void DebugInput(InputAction.CallbackContext ctx)
     {

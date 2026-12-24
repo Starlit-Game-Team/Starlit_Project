@@ -20,9 +20,9 @@ public class PlayerRhythm : MonoBehaviour
         if (rhythmManager.intervals != null )
         {
             Intervals movementInterval = rhythmManager.intervals.FirstOrDefault(i => i.beatDivision == rhythmManager.mainBeatDivision);
-            Debug.Log("PlayerRhythm OnEnable" + movementInterval.beatDivision);
             movementInterval.onCorrectBeat.AddListener(OnCorrectBeatMove);
             movementInterval.onWrongBeat.AddListener(OnWrongBeatMove);
+            Debug.Log("PlayerRhythm OnEnable: " + rhythmManager.intervals.Count);
             Intervals actionInterval = rhythmManager.intervals.FirstOrDefault(i => i.beatDivision == rhythmManager.actionDivision);
             actionInterval.onCorrectBeat.AddListener(OnCorrectBeatAction);
             actionInterval.onWrongBeat.AddListener(OnWrongBeatAction);
@@ -34,13 +34,15 @@ public class PlayerRhythm : MonoBehaviour
 
     void OnDisable()
     {
-        // if (rhythmManager.intervals[0] != null)
-        // {
-        //     Debug.Log("PlayerRhythm OnDisable " + rhythmManager.intervals.Length);
-        //     Debug.Log("Removing listeners from rhythmManager.intervals[0]");
-        //     rhythmManager.intervals[0].onCorrectBeat.RemoveListener(OnCorrectBeat);
-        //     rhythmManager.intervals[0].onWrongBeat.RemoveListener(OnWrongBeat);
-        // }
+        if (rhythmManager.intervals != null)
+        {
+            Intervals movementInterval = rhythmManager.intervals.FirstOrDefault(i => i.beatDivision == rhythmManager.mainBeatDivision);
+            movementInterval.onCorrectBeat.RemoveListener(OnCorrectBeatMove);
+            movementInterval.onWrongBeat.RemoveListener(OnWrongBeatMove);
+            Intervals actionInterval = rhythmManager.intervals.FirstOrDefault(i => i.beatDivision == rhythmManager.actionDivision);
+            actionInterval.onCorrectBeat.RemoveListener(OnCorrectBeatAction);
+            actionInterval.onWrongBeat.RemoveListener(OnWrongBeatAction);
+        }
     }
     void Start()
     {
@@ -59,7 +61,7 @@ public class PlayerRhythm : MonoBehaviour
             audioSource.PlayOneShot(clip);
         }
     }
-    public void OnCorrectBeatMove()
+    public void OnCorrectBeatMove(int orbId)
     {
         Debug.Log("PlayerTest: Correct Beat!");
         if (onCorrectBeatAudio != null)
@@ -75,9 +77,9 @@ public class PlayerRhythm : MonoBehaviour
             PlaySound(onWrongBeatAudio);
         }
     }
-    public void OnCorrectBeatAction()
+    public void OnCorrectBeatAction(int orbId)
     {
-        Debug.Log("PlayerTest: Correct Beat Action!");
+        Debug.Log("PlayerTest: Correct Beat Action!" + orbId);
         if (onCorrectBeatActionAudio != null)
         {
             PlaySound(onCorrectBeatActionAudio);

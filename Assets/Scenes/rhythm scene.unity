@@ -239,12 +239,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 282358783}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 228.54, y: 355.95837, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.91999817, y: -0.71188354, z: -0.25878}
   m_LocalScale: {x: 1.84, y: 1.84, z: 1.84}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1785147655}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &568114571
 GameObject:
@@ -333,7 +333,7 @@ Transform:
   m_GameObject: {fileID: 568114571}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalPosition: {x: -4.6, y: 0, z: -16.21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -412,7 +412,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2189f2cd2db5a6b45bbd394cf744a80b, type: 3}
+  m_Resource: {fileID: 8300000, guid: 092de04d626762a46b3818bcdd49e9d3, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.161
   m_Pitch: 1
@@ -510,7 +510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0966cf663cf57b647997d6da3dbbed16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rhythm_Manager
-  bpm: 148
+  bpm: 130
   audioSource: {fileID: 678442396}
   intervals:
   - beatDivision: 1
@@ -531,44 +531,11 @@ MonoBehaviour:
           m_CallState: 2
     onWrongBeat:
       m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 875334582}
-          m_TargetAssemblyTypeName: PlayerTest, Assembly-CSharp
-          m_MethodName: OnWrongBeat
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-    onCorrectBeat:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 875334582}
-          m_TargetAssemblyTypeName: PlayerTest, Assembly-CSharp
-          m_MethodName: OnCorrectBeat
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - beatDivision: 0.5
-    onBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onWrongBeat:
-      m_PersistentCalls:
         m_Calls: []
     onCorrectBeat:
       m_PersistentCalls:
         m_Calls: []
+    threshold: 0.1
   - beatDivision: 2
     onBeat:
       m_PersistentCalls:
@@ -591,6 +558,7 @@ MonoBehaviour:
     onCorrectBeat:
       m_PersistentCalls:
         m_Calls: []
+    threshold: 0.05
   - beatDivision: 0.25
     onBeat:
       m_PersistentCalls:
@@ -613,49 +581,10 @@ MonoBehaviour:
     onCorrectBeat:
       m_PersistentCalls:
         m_Calls: []
-  - beatDivision: 0
-    onBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onWrongBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onCorrectBeat:
-      m_PersistentCalls:
-        m_Calls: []
-  - beatDivision: 0
-    onBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onWrongBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onCorrectBeat:
-      m_PersistentCalls:
-        m_Calls: []
-  - beatDivision: 0
-    onBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onWrongBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onCorrectBeat:
-      m_PersistentCalls:
-        m_Calls: []
-  - beatDivision: 0
-    onBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onWrongBeat:
-      m_PersistentCalls:
-        m_Calls: []
-    onCorrectBeat:
-      m_PersistentCalls:
-        m_Calls: []
+    threshold: 0.05
   inputManager: {fileID: 11400000, guid: a704947d4d9c5a94880456bb60262abd, type: 2}
   mainBeatDivision: 1
-  movementDivision: 0.5
+  actionDivision: 2
 --- !u!4 &678442398
 Transform:
   m_ObjectHideFlags: 0
@@ -727,6 +656,7 @@ GameObject:
   m_Component:
   - component: {fileID: 875334583}
   - component: {fileID: 875334582}
+  - component: {fileID: 875334585}
   - component: {fileID: 875334584}
   m_Layer: 0
   m_Name: testPlayer
@@ -751,6 +681,8 @@ MonoBehaviour:
   rhythmManager: {fileID: 678442397}
   onWrongBeatAudio: {fileID: 8300000, guid: 5eabc284ce5a2fe4ba2277a7d7a9979d, type: 3}
   onCorrectBeatAudio: {fileID: 8300000, guid: 6d89efeb04719b74083df087a7d54c2e, type: 3}
+  onWrongBeatActionAudio: {fileID: 8300000, guid: 7a04ba3d14f287e4bb25ae6a7f5fe5b3, type: 3}
+  onCorrectBeatActionAudio: {fileID: 8300000, guid: 68bdf4e803c1c1d42ad0dfdd7f15a7fe, type: 3}
 --- !u!4 &875334583
 Transform:
   m_ObjectHideFlags: 0
@@ -763,7 +695,9 @@ Transform:
   m_LocalPosition: {x: 225.37064, y: 356.32242, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1026284700}
+  - {fileID: 1142601902}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &875334584
@@ -863,6 +797,163 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &875334585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875334581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07360229ed18af44e96a4b3a308d99dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
+  maxAbilities: 3
+--- !u!1 &1026284699
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1026284700}
+  - component: {fileID: 1026284704}
+  - component: {fileID: 1026284703}
+  - component: {fileID: 1026284702}
+  - component: {fileID: 1026284701}
+  m_Layer: 0
+  m_Name: SpellCaster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1026284700
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026284699}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -225.37064, y: -355.57242, z: -0.5}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 875334583}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1026284701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026284699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3225eb0f9b8631c4090fd09a3dfd67d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellHeal
+  healHp: 1
+--- !u!114 &1026284702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026284699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7ed21bec1c0b314a96d04868a583101, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellProyectile
+  prefabProyectile: {fileID: 1891173485231927738, guid: 049674c238e518a4fab34502b30c574a, type: 3}
+--- !u!114 &1026284703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026284699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0394b79a1a977458110928037b8202, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellShield
+  shield: {fileID: 1142601901}
+  durationInBeats: 12
+--- !u!114 &1026284704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026284699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76e5b1f72642f54195a55d68f2d2d26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptCastSpells
+  castInput: {fileID: 11400000, guid: a704947d4d9c5a94880456bb60262abd, type: 2}
+  prefabOrbsUDLR:
+  - {fileID: 1517108151025192607, guid: c19f3d7d0ffc32b41aacfb45b2eb7141, type: 3}
+  - {fileID: 4486145852812898138, guid: aadb474dac215cc4aa0d6c5d2e0cd48a, type: 3}
+  - {fileID: 8470812748248742368, guid: 15a669d1b99d6dc4b8c650b5bc430829, type: 3}
+  - {fileID: 5882313283431086939, guid: 559ab2a468f90e949846fd660d788018, type: 3}
+  spells:
+  - spellData: {fileID: 11400000, guid: fa85e7b58ac3a8744aa4525c89aeb1a0, type: 2}
+    onCastSpell:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1026284703}
+          m_TargetAssemblyTypeName: SpellShield, Assembly-CSharp
+          m_MethodName: castShield
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - spellData: {fileID: 11400000, guid: 022bc3135730bae45b97b2fdece9f774, type: 2}
+    onCastSpell:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1026284702}
+          m_TargetAssemblyTypeName: SpellProyectile, Assembly-CSharp
+          m_MethodName: castProyectile
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - spellData: {fileID: 11400000, guid: 81b5e9461381cbc45bb3a5c0eeef2759, type: 2}
+    onCastSpell:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1026284701}
+          m_TargetAssemblyTypeName: SpellHeal, Assembly-CSharp
+          m_MethodName: castHeal
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  rhythmManager: {fileID: 678442397}
+  maxAbilities: 3
 --- !u!1 &1136316151
 GameObject:
   m_ObjectHideFlags: 0
@@ -983,13 +1074,125 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1136316151}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 221.82, y: 355.95837, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.639984, y: -0.71188354, z: -0.25878}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1785147655}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1142601901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1142601902}
+  - component: {fileID: 1142601905}
+  - component: {fileID: 1142601904}
+  - component: {fileID: 1142601903}
+  m_Layer: 0
+  m_Name: Shield
+  m_TagString: Shield
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1142601902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142601901}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -225.37064, y: -355.57242, z: -0.5}
+  m_LocalScale: {x: 1.48995, y: 1.48995, z: 1.48995}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 875334583}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1142601903
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142601901}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1142601904
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142601901}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: bcdfe967eda1e9e4e83cb6ae5426bcb3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1142601905
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142601901}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1354938315
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110,11 +1313,45 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354938315}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 225.54163, y: 355.95837, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.9183655, y: -0.71188354, z: -0.25878}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 1785147655}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1785147654
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1785147655}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1785147655
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785147654}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1354938320}
+  - {fileID: 1136316156}
+  - {fileID: 282358788}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1938319227
@@ -1251,8 +1488,6 @@ SceneRoots:
   - {fileID: 568114574}
   - {fileID: 1938319230}
   - {fileID: 678442398}
-  - {fileID: 1354938320}
-  - {fileID: 1136316156}
-  - {fileID: 282358788}
   - {fileID: 830846461}
   - {fileID: 875334583}
+  - {fileID: 1785147655}
