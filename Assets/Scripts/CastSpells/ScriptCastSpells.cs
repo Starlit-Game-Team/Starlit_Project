@@ -19,7 +19,7 @@ public class ScriptCastSpells : MonoBehaviour
     List<GameObject> orbsAlive = new List<GameObject>(); 
     // ScriptMusicBeat musicController;
     
-    List<Direction> cast = new List<Direction>();
+    List<int> cast = new List<int>();
 
 
     float rotation = 0f;
@@ -84,39 +84,41 @@ public class ScriptCastSpells : MonoBehaviour
     private void addOrb(int orbType)
     {
         Debug.Log("Adding orb of type: " + orbType);
-        // cast.Add(OrbDir);
-        // orbsAlive.Add(Instantiate(prefabOrbsUDLR[Utilities.fromDirectionToInt(OrbDir)], transform));
-        // bool anymatch = false;
-
-        // foreach(CastLinkSpell spell in spells)
-        // {
-        //     if (matchCast(spell.spellData.castSequence, cast))
-        //     {
-        //         anymatch = true;
-        //         if(spell.spellData.castSequence.Length == cast.Count)
-        //         {
-        //             spell.onCastSpell?.Invoke(orbsAlive.ToArray());
-        //             ResetOrbs(false);
-        //             return;
-        //         }
-        //     }
-        // }
-        // if (!anymatch)
-        // {
-        //     ResetOrbs(true);
-        // }
+        cast.Add(orbType);
+        orbsAlive.Add(Instantiate(prefabOrbsUDLR[orbType], transform));
+        bool anymatch = false;
+        if (orbsAlive.Count >= 4)
+        {
+            ResetOrbs(true);
+        }
+        
     }
-
-    private bool matchCast(Direction[] finalCast, List<Direction>directionCast)
+    private void CheckSequenceMatch()
     {
-        if(finalCast.Length < directionCast.Count)
+        foreach (CastLinkSpell spell in spells)
+        {
+            if (matchCast(spell.spellData.castSequence, cast))
+            {
+                if (spell.spellData.castSequence.Length == cast.Count)
+                {
+                    spell.onCastSpell?.Invoke(orbsAlive.ToArray());
+                    ResetOrbs(false);
+                    return;
+                }
+            }
+        }
+        ResetOrbs(true);
+    }
+    private bool matchCast(int[] finalCast, List<int>intervalCast)
+    {
+        if(finalCast.Length < intervalCast.Count)
         {
             return false;
         }
         
-        for (int i = 0; i < directionCast.Count; i++)
+        for (int i = 0; i < intervalCast.Count; i++)
         {
-            if (finalCast[i] != directionCast[i])
+            if (finalCast[i] != intervalCast[i])
             {
                 return false;
             }
